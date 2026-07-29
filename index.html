@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로봇 학습의 핵심 축 · Day1 5교시</title>
+<meta name="description" content="기반 모델과 데이터부터 학습 패러다임, 정책 아키텍처, 예측·계획 모델까지 로봇 학습의 핵심 축을 살펴보는 가이드.">
+<meta name="theme-color" content="#060606">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://img.youtube.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문 바로가기</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+
+<main class="wrap" id="main-content">
+
+  <!-- ===== HERO (academic project-page style) ===== -->
+  <div class="hero" id="top">
+    <div class="venue">AI &amp; Robotics Summer School 2026 · Day1 5교시 · KROS / GIST AILab</div>
+    <h1 class="title">최근 로보틱스를 움직이는<br><em>학습의 핵심 축</em></h1>
+    <p class="authors">"로봇 AI 트랜드 소개" 슬라이드를 <b>서로 연결되는 역할별 축</b>으로 재구성 — 기반 모델 · 데이터 · 학습 패러다임 · 정책 아키텍처 · 예측과 계획을 대표 모델과 <b>데모 영상</b>으로.</p>
+    <div class="buttons">
+      <a class="lb primary" href="assets/day1-robot-ai-trends.pdf">원본 슬라이드 <span aria-hidden="true">↗</span></a>
+      <a class="lb" href="#humanoids">데모 영상 <span aria-hidden="true">↓</span></a>
+      <a class="lb" href="#table">핵심 축 비교 <span aria-hidden="true">↓</span></a>
+      <a class="lb" href="#links">자료 모음 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-orbit" aria-hidden="true">
+      <span class="orbit orbit-a"></span>
+      <span class="orbit orbit-b"></span>
+      <span class="core">POLICY</span>
+      <span class="node node-vision">VISION</span>
+      <span class="node node-language">LANGUAGE</span>
+      <span class="node node-action">ACTION</span>
+    </div>
+    <a class="scroll-cue" href="#humanoids">
+      <span>EXPLORE THE FIELD</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <!-- teaser -->
+  <div class="teaser">
+    <div class="video">
+      <div class="frame" data-yt="UObzWjPb6XM" data-duration="4:14">
+        <img class="thumb" loading="lazy" alt="Gemini Robotics 1.5 데모 썸네일" src="https://img.youtube.com/vi/UObzWjPb6XM/hqdefault.jpg">
+        <div class="scrim"></div><div class="play"></div>
+        <div class="cap">대표 예시 ▶ Gemini Robotics 1.5 — 보고·추론·행동하는 VLA (DeepMind)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- abstract -->
+  <div class="abstract">
+    <h3>Abstract</h3>
+    <p>
+      로봇 학습이 폭발적으로 발전한 이유는 세 흐름이 만났기 때문이다 —
+      <b>Transformer + 대규모 사전학습</b>이 언어·비전에서 검증됐고,
+      <b>시뮬레이터·저가 하드웨어</b>로 로봇 데이터를 대량 확보할 길이 열렸으며,
+      이 둘을 로봇 <b>행동(action)</b>까지 확장하는 방법(VLA·확산정책·월드모델)이 등장했다.
+      과거엔 작업·로봇마다 사람이 제어기를 <b>설계</b>했지만, 지금은 대규모 데이터로 <b>정책(policy)</b>을 직접 학습하고
+      비전·언어 파운데이션 모델을 그대로 <b>재사용</b>한다. 이 문서의 여섯 축은 앞에서 뒤로 진행하는 단계가 아니라,
+      로봇 학습 시스템 안에서 <b>서로 결합되는 역할</b>이다. 각 축의 대표 모델과 공식 데모 영상을 역할별로 정리했다.
+    </p>
+  </div>
+
+  <!-- timeline -->
+  <h2 class="section overview-heading"><span class="n">⏱</span> 한눈에 보는 흐름</h2>
+  <p class="lead">언어·비전에서 출발한 파운데이션 모델이 어떻게 로봇 행동으로 번져왔는지의 연대기.</p>
+  <div class="timeline">
+    <div class="tl-row"><div class="tl-year">2017</div><div class="tl-body"><b>Transformer</b> 제안 — 이후 모든 대형 모델의 뼈대.</div></div>
+    <div class="tl-row"><div class="tl-year">2020</div><div class="tl-body"><b>GPT-3 / RLHF</b> — 대규모 사전학습 + 사람 피드백 강화학습의 위력 입증.</div></div>
+    <div class="tl-row"><div class="tl-year">2021</div><div class="tl-body"><b>ViT · CLIP</b> — 이미지를 토큰으로, 이미지·텍스트를 한 공간으로. 로봇 지각의 backbone.</div></div>
+    <div class="tl-row"><div class="tl-year">2022</div><div class="tl-body"><b>RT-1</b> — 로봇 행동을 토큰화해 Transformer로 학습, 대규모 실로봇 데이터.</div></div>
+    <div class="tl-row"><div class="tl-year">2023</div><div class="tl-body"><b>Diffusion Policy · RT-2 · ALOHA/ACT</b> — 확산 기반 행동 생성, 웹 지식의 로봇 전이, 저가 양팔 시연.</div></div>
+    <div class="tl-row"><div class="tl-year">2024</div><div class="tl-body"><b>OpenVLA · π0 · Octo · GR00T · Mobile ALOHA · UMI</b> — 오픈 VLA 물결 + 데이터 수집 혁신.</div></div>
+    <div class="tl-row"><div class="tl-year">2025~</div><div class="tl-body"><b>Gemini Robotics 1.5 · V-JEPA 2 · Genie 3 · GR00T N1.5 · Cosmos</b> — 추론하는 VLA와 월드모델의 부상.</div></div>
+  </div>
+
+  <!-- humanoids -->
+  <div class="kicker">하드웨어 플랫폼</div>
+  <h2 class="section" id="humanoids"><span class="n">🦾</span> 휴머노이드 소개영상</h2>
+  <p class="lead">사람의 생활환경은 사람 기준으로 설계됐으니, 같은 공간에서 일하는 로봇은 사람 형태가 유리하다. 슬라이드에 <b>동영상 자리(까만 네모)</b>로 있던 대표 휴머노이드들의 공식 소개영상.</p>
+  <div class="video-grid">
+    <div class="video">
+      <div class="frame" data-yt="cpraXaw7dyc" data-duration="1:43"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/cpraXaw7dyc/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Tesla Optimus Gen 2 — 계란 옮기기·스쿼트</div></div>
+      <div class="meta2"><div class="t">Tesla Optimus Gen 2</div><div class="s">손가락 촉각센서 · Tesla 공식 · <a href="https://www.youtube.com/watch?v=cpraXaw7dyc">유튜브 ↗</a></div></div>
+    </div>
+    <div class="video">
+      <div class="frame" data-yt="29ECwExc-_M" data-duration="0:39"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/29ECwExc-_M/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">All New Atlas — 전기 구동 휴머노이드</div></div>
+      <div class="meta2"><div class="t">Boston Dynamics Atlas (전기식)</div><div class="s">유압→전기 전환 · BD 공식 · <a href="https://www.youtube.com/watch?v=29ECwExc-_M">유튜브 ↗</a></div></div>
+    </div>
+    <div class="video">
+      <div class="frame" data-yt="G8CYhk_59LM" data-duration="0:57"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/G8CYhk_59LM/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Agility Digit — 제조·물류 투입 휴머노이드</div></div>
+      <div class="meta2"><div class="t">Agility Digit</div><div class="s">일체형 핸드 · Agility 공식 · <a href="https://www.youtube.com/watch?v=G8CYhk_59LM">유튜브 ↗</a></div></div>
+    </div>
+    <div class="video">
+      <div class="frame" data-yt="kkcPbixYi4w" data-duration="3:08"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/kkcPbixYi4w/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Unitree H1 — 경량 바디 고속 이동</div></div>
+      <div class="meta2"><div class="t">Unitree H1</div><div class="s">연구·저가형 · Unitree 공식 · <a href="https://www.youtube.com/watch?v=kkcPbixYi4w">유튜브 ↗</a></div></div>
+    </div>
+    <div class="video">
+      <div class="frame" data-yt="GzX1qOIO1bE" data-duration="1:44"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/GzX1qOIO1bE/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Unitree G1 — $16K 휴머노이드 에이전트</div></div>
+      <div class="meta2"><div class="t">Unitree G1</div><div class="s">소형·모듈화 · Unitree 공식 · <a href="https://www.youtube.com/watch?v=GzX1qOIO1bE">유튜브 ↗</a></div></div>
+    </div>
+  </div>
+
+  <!-- Foundation -->
+  <div class="kicker">기반 모델 · Perception &amp; Language</div>
+  <h2 class="section" id="foundation"><span class="section-mark accent-found" aria-hidden="true"></span> 지각의 토대 — 파운데이션 모델 재사용</h2>
+  <p class="lead">학습법이라기보다 "출발점". 로봇은 세상을 처음부터 배우지 않고, 인터넷 규모로 학습된 비전·언어 모델을 눈과 언어 이해로 빌려 쓴다.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> "컵을 집어"라고 하려면 먼저 컵을 알아봐야 한다. 매번 사물·언어를 가르치는 대신, 이미 잘 보는(ViT·DINOv2·SAM) 눈과 잘 이해하는(CLIP·VLM) 뇌를 붙여 시작한다.</div>
+    <div class="models">
+      <div class="m"><div class="name">ViT <span class="yr">2021</span></div><p>이미지를 16×16 패치 토큰으로 잘라 Transformer로 처리. 비전 파운데이션 모델의 기본 골격.</p><div class="links"><a href="https://arxiv.org/abs/2010.11929">논문</a></div></div>
+      <div class="m"><div class="name">DINOv2 <span class="yr">2023</span></div><p>라벨 없이(Self-Supervised) 강건한 시각 특징 학습. VLA의 시각 encoder로 자주 쓰임.</p><div class="links"><a href="https://github.com/facebookresearch/dinov2">프로젝트</a></div></div>
+      <div class="m"><div class="name">SAM / SAM3 <span class="yr">2023~25</span></div><p>점·박스·텍스트 프롬프트로 무엇이든 분할(zero-shot). 이미지·비디오 개념 단위 탐지·추적.</p><div class="links"><a href="https://segment-anything.com/">SAM</a><a href="https://ai.meta.com/blog/segment-anything-model-3/">SAM3</a></div></div>
+      <div class="m"><div class="name">CLIP <span class="yr">2021</span></div><p>이미지-텍스트 대조학습으로 둘을 한 임베딩 공간에 정렬. "언어로 지시" 가능한 로봇의 기반.</p><div class="links"><a href="https://github.com/openai/CLIP">프로젝트</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>왜 로봇에서 중요한가</h4>
+        <p><b>일반화의 원천.</b> 로봇 데이터는 희소하지만, 인터넷 이미지·텍스트로 학습된 표현은 "본 적 없는 물체·배경"에도 강건하다. VLA가 unseen 환경에서 동작하는 힘의 상당 부분이 이 backbone에서 나온다.</p>
+        <h4>어떻게 결합되나</h4>
+        <p>예: <code>OpenVLA</code>는 <b>SigLIP + DINOv2</b>를 시각 encoder로 쓰고 Llama-2로 언어를 처리한다. CLIP류의 이미지-텍스트 정렬은 "put the <i>green</i> block in the bowl" 같은 언어 조건부 조작을 가능케 한다(CLIPort).</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="oYUcl_cqKcs" data-duration="0:52"><img class="thumb" loading="lazy" alt="Segment Anything Model 데모" src="https://img.youtube.com/vi/oYUcl_cqKcs/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">SAM — 프롬프트로 무엇이든 분할</div></div>
+        <div class="meta2"><div class="t">Segment Anything Model</div><div class="s">promptable segmentation · AI at Meta 공식 · <a href="https://www.youtube.com/watch?v=oYUcl_cqKcs">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="G4OLPDjwncw" data-duration="1:10"><img class="thumb" loading="lazy" alt="Segment Anything Model 3 데모" src="https://img.youtube.com/vi/G4OLPDjwncw/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">SAM 3 — 개념 단위 탐지·분할·추적</div></div>
+        <div class="meta2"><div class="t">Segment Anything Model 3</div><div class="s">open-vocabulary perception · AI at Meta 공식 · <a href="https://www.youtube.com/watch?v=G4OLPDjwncw">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="-eOYWK6m3i8" data-duration="1:26"><img class="thumb" loading="lazy" alt="DINOv3 자기지도 시각 학습 소개" src="https://img.youtube.com/vi/-eOYWK6m3i8/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">DINOv3 — 스케일업된 자기지도 시각 표현</div></div>
+        <div class="meta2"><div class="t">DINO 계열</div><div class="s">self-supervised visual features · AI at Meta 공식 · <a href="https://www.youtube.com/watch?v=-eOYWK6m3i8">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+    <p class="vidnote">※ 직접 이미지를 넣어 시험하는 SAM·DINO 인터랙티브 데모는 위 모델 카드의 프로젝트 링크에서 제공한다.</p>
+  </div>
+
+  <!-- Data engine -->
+  <div class="kicker">학습 자원 · Data Engine</div>
+  <h2 class="section" id="data"><span class="section-mark accent-data" aria-hidden="true"></span> 데이터가 병목 — 수집 · 생성 전략</h2>
+  <p class="lead">모든 학습과 모델은 결국 <b>데이터</b>가 필요하다. 로봇 데이터는 인터넷 텍스트처럼 널려 있지 않아서, "어떻게 모으느냐"가 그 자체로 핵심 연구다.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> LLM엔 인터넷이 있었지만, 로봇엔 "인터넷 급 행동 데이터"가 없다. 그래서 사람 시연을 싸게 모으고(teleop·UMI), 여러 로봇 데이터를 합치고(cross-embodiment), 시뮬·영상으로 데이터를 <b>찍어내는</b> 방법들이 쏟아진다.</div>
+    <div class="models">
+      <div class="m"><div class="name">Teleoperation</div><p>사람이 로봇을 원격조종해 시연 수집. 저가 양팔 <b>ALOHA/Mobile ALOHA</b>, VR 기반 휴머노이드 teleop(Tesla·NVIDIA).</p><div class="links"><a href="https://tonyzhaozh.github.io/aloha/">ALOHA</a><a href="https://mobile-aloha.github.io/">Mobile ALOHA</a></div></div>
+      <div class="m"><div class="name">UMI 계열</div><p><b>로봇 없이</b> 손잡이 그리퍼+GoPro로 in-the-wild 시연 수집. 파생: UMI on Legs·ForceMimic·LEGATO·Active UMI.</p><div class="links"><a href="https://umi-gripper.github.io/">데모·프로젝트</a></div></div>
+      <div class="m"><div class="name">Open X-Embodiment (RT-X) <span class="yr">2023</span></div><p>21개 기관·22종 로봇의 100만+ 궤적을 통합한 <b>cross-embodiment</b> 최대 데이터셋. 한 정책이 여러 몸체를 다룸.</p><div class="links"><a href="https://robotics-transformer-x.github.io/">프로젝트</a><a href="https://github.com/google-deepmind/open_x_embodiment">데이터</a></div></div>
+      <div class="m"><div class="name">RoboGen <span class="yr">2024</span></div><p>LLM이 <b>과제·장면·보상까지 자동 생성</b>하는 generative simulation으로 "무한 데이터"를 향해.</p><div class="links"><a href="https://robogen-ai.github.io/">프로젝트</a></div></div>
+      <div class="m"><div class="name">Human Video → Robot Action</div><p>유튜브·사람 영상에서 손·물체 궤적을 복원해 <b>로봇 행동 데이터로 변환</b>(ManipTrans 등). AILab의 핵심 연구 방향이기도.</p><div class="links"><a href="https://arxiv.org/abs/2310.08864">RT-X 논문</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>수집 방식의 트레이드오프</h4>
+        <p><b>Teleop</b>: 로봇과 완전 정합된 고품질 데이터지만 로봇·인력이 비싸다. <b>UMI</b>류: 로봇 없이 대량·저가로 모으지만 로봇 몸체와의 간극(embodiment gap)을 메워야 한다. <b>시뮬 생성</b>(RoboGen·Cosmos): 사실상 무한하지만 sim2real 격차가 남는다.</p>
+        <h4>왜 cross-embodiment인가</h4>
+        <p>한 로봇 데이터만으론 늘 부족하다. 여러 로봇 데이터를 <b>공통 행동 표현</b>으로 묶으면(Open X), 데이터가 서로를 보강해 generalist 정책(RT-X·Octo·OpenVLA)이 가능해진다. 최신 흐름은 여기에 <b>사람 영상</b>이라는 초대형 소스를 더해 로봇 행동으로 사영(project)하는 것이다.</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="4Bp0q3xHTxE" data-duration="2:45"><img class="thumb" loading="lazy" alt="UMI on Legs 로봇 조작 데모" src="https://img.youtube.com/vi/4Bp0q3xHTxE/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">UMI on Legs — 야생 시연을 이동형 로봇으로</div></div>
+        <div class="meta2"><div class="t">UMI on Legs</div><div class="s">UMI 파생 연구 · 저자 연구실 공식 · <a href="https://www.youtube.com/watch?v=4Bp0q3xHTxE">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="umySOgmrPpI" data-duration="2:31"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/umySOgmrPpI/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Open X-Embodiment — 22종 로봇 통합 데이터</div></div>
+        <div class="meta2"><div class="t">Open X-Embodiment / RT-X</div><div class="s">cross-embodiment 데이터 · <a href="https://www.youtube.com/watch?v=umySOgmrPpI">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="Yrmes-6l_LQ" data-duration="1:32"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/Yrmes-6l_LQ/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">RoboGen — LLM이 과제·장면·보상 자동 생성</div></div>
+        <div class="meta2"><div class="t">RoboGen</div><div class="s">generative simulation · <a href="https://www.youtube.com/watch?v=Yrmes-6l_LQ">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+    <p class="vidnote">※ UMI의 과제별 원본 클립은 프로젝트 페이지에서 볼 수 있다. ALOHA/Mobile ALOHA teleop 영상은 모방학습 섹션에 있다.</p>
+  </div>
+
+  <!-- Imitation learning -->
+  <div class="kicker">학습 패러다임 · Demonstration</div>
+  <h2 class="section" id="il"><span class="section-mark accent-imit" aria-hidden="true"></span> 모방학습 (Imitation Learning)</h2>
+  <p class="lead">사람이 시범을 보이면 그대로 따라 배운다. "이 관측엔 이 행동" 매핑을 지도학습으로 푸는, 조작(manipulation)에서 가장 실용적인 접근.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> 요리를 글로 배우기보다 옆에서 보고 따라 하는 게 빠르다. 단, 사람은 같은 상황에서 여러 방식으로 움직이고(멀티모달), 로봇은 한 번 삐끗하면 오차가 눈덩이처럼 쌓인다(compounding error). 최신 기법은 이 둘을 정면으로 푼다.</div>
+    <div class="models">
+      <div class="m"><div class="name">ACT (ALOHA) <span class="yr">2023</span></div><p>여러 스텝을 묶어 한 번에 예측(<b>action chunking</b>) + CVAE로 시연 다양성 흡수. 저가 양팔로 10분 시연에 80~90% 성공.</p><div class="links"><a href="https://tonyzhaozh.github.io/aloha/">프로젝트</a></div></div>
+      <div class="m"><div class="name">Diffusion Policy <span class="yr">2023</span></div><p>행동을 <b>확산(denoising)</b>으로 생성 → 멀티모달 행동 분포·고차원·학습 안정성. 기존 SOTA 대비 +46.9%.</p><div class="links"><a href="https://diffusion-policy.cs.columbia.edu/">데모·프로젝트</a></div></div>
+      <div class="m"><div class="name">3D Diffusion Policy <span class="yr">2024</span></div><p>RGB 대신 <b>포인트 클라우드(3D)</b>를 입력으로. 10 시연만으로도 일반화, 실로봇 85% 성공.</p><div class="links"><a href="https://3d-diffusion-policy.github.io/">데모·프로젝트</a></div></div>
+      <div class="m"><div class="name">Mobile ALOHA <span class="yr">2024</span></div><p>이동 대차 + 양팔 전신 원격조작으로 요리·청소까지. 소수 시연 + co-training으로 성공률 급상승.</p><div class="links"><a href="https://mobile-aloha.github.io/">프로젝트</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>Behavior Cloning의 두 고질병</h4>
+        <p><b>(1) Compounding error:</b> 정책이 학습 분포에서 조금만 벗어나면 다음 관측이 더 낯설어지고 오차가 스텝마다 누적된다. DAgger처럼 전문가 재라벨링으로 완화하거나, ACT의 <b>action chunking</b>으로 의사결정 횟수 자체를 줄여 누적을 억제한다.</p>
+        <p><b>(2) 멀티모달 행동:</b> "왼쪽/오른쪽으로 돌아가기" 둘 다 정답일 때, 평균을 내는 회귀(MSE)는 가운데(장애물)로 간다. Diffusion Policy는 조건부 <b>denoising diffusion</b>으로 행동 분포 자체를 생성해 이 모드 붕괴를 피한다.</p>
+        <h4>실전 팁</h4>
+        <p>Diffusion Policy는 <b>receding-horizon</b>(예측 지평선 중 일부만 실행 후 재예측), 시각 조건부, 시계열 diffusion transformer를 조합한다. 3D 표현은 시점·배경 변화에 강해 일반화를 끌어올린다.</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="pN4Ig_aTSUo" data-duration="3:51"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/pN4Ig_aTSUo/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">ALOHA / ACT — 저가 양팔 정밀 조작</div></div>
+        <div class="meta2"><div class="t">ALOHA (ACT)</div><div class="s">모방학습 · action chunking · <a href="https://www.youtube.com/watch?v=pN4Ig_aTSUo">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="HaaZ8ss-HP4" data-duration="2:38"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/HaaZ8ss-HP4/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Mobile ALOHA — 집안일 자율 수행</div></div>
+        <div class="meta2"><div class="t">Mobile ALOHA</div><div class="s">모방학습 · 전신 teleop · <a href="https://www.youtube.com/watch?v=HaaZ8ss-HP4">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="LOA8eSl_2x8" data-duration="0:25"><img class="thumb" loading="lazy" alt="Diffusion Policy 로봇 동작 계획 데모" src="https://img.youtube.com/vi/LOA8eSl_2x8/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Diffusion Policy — 로봇 동작을 생성하는 과정</div></div>
+        <div class="meta2"><div class="t">Diffusion Policy 동작 데모</div><div class="s">실로봇 모션 계획 · Alloy Robotics · <a href="https://www.youtube.com/watch?v=LOA8eSl_2x8">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+    <p class="vidnote">※ Diffusion Policy · 3D Diffusion Policy의 과제별 원본 클립은 위 모델 카드의 프로젝트 링크에서 볼 수 있다.</p>
+  </div>
+
+  <!-- Reinforcement learning -->
+  <div class="kicker">학습 패러다임 · Reward</div>
+  <h2 class="section" id="rl"><span class="section-mark accent-rl" aria-hidden="true"></span> 강화학습 (Reinforcement Learning)</h2>
+  <p class="lead">시범 없이 <b>보상</b>을 최대화하도록 시행착오로 배운다. 이동(locomotion)·손재주(dexterity)처럼 시연을 얻기 어려운 전신 제어에서 특히 강력하다.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> 자전거를 말로 배울 순 없다. 넘어지며(보상 −), 균형 잡으며(보상 +) 몸이 익힌다. 로봇은 이 "수만 번의 넘어짐"을 <b>시뮬레이터에서 병렬</b>로 겪고, 그 정책을 실제로 옮긴다(sim2real).</div>
+    <div class="models">
+      <div class="m"><div class="name">Sim2Real + Domain Randomization</div><p>시뮬에서 대규모 병렬(Isaac Gym/Lab) 학습 → 실제 이관. 물리·질감·조명을 무작위화해 <b>reality gap</b>을 넘는다.</p><div class="links"><a href="https://github.com/isaac-sim/IsaacLab">Isaac Lab</a></div></div>
+      <div class="m"><div class="name">Eureka <span class="yr">2023</span></div><p>보상 설계가 RL의 난제. <b>LLM(GPT-4)이 보상 함수 코드를 자동 생성</b>·개선해 펜 돌리기 같은 손재주까지 학습.</p><div class="links"><a href="https://arxiv.org/abs/2310.12931">논문</a></div></div>
+      <div class="m"><div class="name">DreamerV3 <span class="yr">2023</span></div><p><b>월드모델</b>을 배우고 그 "상상 속"에서 정책을 훈련. 하나의 설정으로 150+ 과제, 로봇 조작·이동 포함.</p><div class="links"><a href="https://danijar.com/dreamerv3/">프로젝트</a></div></div>
+      <div class="m"><div class="name">RLHF → 로봇으로</div><p>ChatGPT를 키운 <b>사람 피드백 강화학습</b>이 로봇/VLA에도 확산 — "경험으로 스스로 개선하는" 정책 미세조정.</p><div class="links"><a href="https://www.pi.website/blog/pistar06">π*0.6 사례</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>왜 모방학습만으로 부족한가</h4>
+        <p>시연은 "사람이 할 수 있는 것"에 갇힌다. 초인적 균형·고속 이동·미세한 힘 조절은 시연이 어렵고 보상 최적화가 더 자연스럽다. 반면 RL은 <b>보상 설계</b>가 까다롭고 실로봇 시행착오는 위험·고비용이라, 대개 시뮬 + sim2real로 우회한다.</p>
+        <h4>최근 결합 흐름</h4>
+        <p><b>LLM이 보상을 짜주는 방식</b>(Eureka)은 reward shaping 노동을 대체하고, <b>월드모델 안에서 상상하는 RL</b>(Dreamer)은 실환경 상호작용을 아껴 표본효율을 높인다. <b>IL로 부트스트랩하고 RL로 다듬는 방식</b>은 대형 VLA를 시연으로 사전학습한 뒤 RLHF·온라인 RL로 성능을 끌어올리는 최신 하이브리드 흐름이다.</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="sDFAWnrCqKc" data-duration="0:23"><img class="thumb" loading="lazy" alt="NVIDIA Eureka 로봇 손 펜 돌리기 데모" src="https://img.youtube.com/vi/sDFAWnrCqKc/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Eureka — LLM 보상으로 익힌 펜 돌리기</div></div>
+        <div class="meta2"><div class="t">NVIDIA Eureka</div><div class="s">LLM 보상설계 · NVIDIA Developer 공식 · <a href="https://www.youtube.com/watch?v=sDFAWnrCqKc">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="xAXvfVTgqr0" data-duration="1:41"><img class="thumb" loading="lazy" alt="Dreamer 로봇 실환경 보행 학습 데모" src="https://img.youtube.com/vi/xAXvfVTgqr0/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Dreamer — 시뮬레이터 없이 한 시간 만에 보행</div></div>
+        <div class="meta2"><div class="t">Dreamer 실환경 로봇 학습</div><div class="s">world-model RL · Danijar Hafner 저자 영상 · <a href="https://www.youtube.com/watch?v=xAXvfVTgqr0">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+    <p class="vidnote">※ DreamerV3의 전체 벤치마크와 학습 설명은 위 모델 카드의 저자 프로젝트에서 볼 수 있다.</p>
+  </div>
+
+  <!-- VLA -->
+  <div class="kicker">정책 아키텍처 · Generalist Policy</div>
+  <h2 class="section" id="vla"><span class="section-mark accent-vla" aria-hidden="true"></span> Vision-Language-Action (VLA)</h2>
+  <p class="lead">LLM/VLM처럼 <b>이미지 + 명령어 → 행동</b>을 하나의 거대한 Transformer로 end-to-end 학습. 인터넷 지식을 로봇 제어로 전이하는 것이 핵심.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> "로봇 행동도 하나의 언어"라고 보면, 웹에서 세상을 배운 VLM에게 "행동이라는 외국어"만 더 가르치면 된다. 그래서 <b>본 적 없는 물체·환경·지시</b>에도 상식을 발휘한다.</div>
+    <div class="models">
+      <div class="m"><div class="name">RT-1 <span class="yr">2022</span></div><p>로봇 행동을 토큰화, 130k 시연으로 Transformer 학습. 스케일링 특성을 실로봇에서 검증.</p><div class="links"><a href="https://robotics-transformer.github.io/">프로젝트</a></div></div>
+      <div class="m"><div class="name">RT-2 <span class="yr">2023</span></div><p>웹 VLM을 로봇에 <b>co-fine-tune</b> → unseen 물체·배경 일반화와 의미 추론 향상.</p><div class="links"><a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">블로그</a></div></div>
+      <div class="m"><div class="name">Octo <span class="yr">2024</span></div><p>오픈소스 generalist. Open X의 800k 궤적으로 사전학습, 새 로봇·센서에 몇 시간이면 finetune.</p><div class="links"><a href="https://octo-models.github.io/">프로젝트</a></div></div>
+      <div class="m"><div class="name">OpenVLA <span class="yr">2024</span></div><p>7B 오픈 VLA. SigLIP+DINOv2+Llama2. RT-2-X(55B)보다 작으면서 +16.5% 성공률.</p><div class="links"><a href="https://openvla.github.io/">프로젝트</a></div></div>
+      <div class="m"><div class="name">π0 / π0.5 <span class="yr">2024~25</span></div><p>VLM backbone + <b>flow matching</b>으로 연속 행동 생성. 자체 대규모 데이터로 새 가정집까지 일반화(현존 SOTA급).</p><div class="links"><a href="https://www.pi.website/blog/pi05">블로그</a></div></div>
+      <div class="m"><div class="name">Gemini Robotics 1.5 <span class="yr">2025</span></div><p><b>Embodied reasoning</b> — 행동 전에 "생각"하고 과정을 보여주는 agentic VLA. 다양한 로봇·과제 대응.</p><div class="links"><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/">블로그</a></div></div>
+      <div class="m"><div class="name">GR00T N1(.5) <span class="yr">2025</span></div><p>휴머노이드용 오픈 foundation. <b>Dual-system</b> — 느린 VLM(system2)이 추론, 빠른 DiT(system1)가 실시간 행동.</p><div class="links"><a href="https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots">논문</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>행동을 어떻게 "출력"하나 — 두 갈래</h4>
+        <p><b>(1) Action tokenization:</b> 연속 행동을 이산 토큰으로 양자화해 언어처럼 다음 토큰 예측(RT-2, OpenVLA). 구현이 단순하고 VLM과 자연스레 합쳐진다.</p>
+        <p><b>(2) 연속 head(diffusion/flow):</b> 토큰화의 정밀도 손실을 피해 확산/흐름으로 연속 행동을 직접 생성(π0, GR00T). 정밀·고주파 제어에 유리.</p>
+        <h4>일반화의 두 기둥</h4>
+        <p><b>웹 co-training</b>(로봇 데이터 + 인터넷 VQA/캡션 동시 학습)으로 상식을 유지하고, <b>cross-embodiment</b>(Open X처럼 여러 로봇 데이터 통합)로 한 정책이 여러 몸체에서 동작한다.</p>
+        <h4>Dual-system이 뜨는 이유</h4>
+        <p>큰 VLM은 똑똑하지만 느려서 실시간 제어(수십~수백 Hz)에 못 맞춘다. GR00T·Gemini는 <b>느린 추론(무엇을) + 빠른 행동(어떻게)</b>을 분리해 지능과 반응속도를 동시에 잡는다.</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="UuKAp9a6wMs" data-end="180" data-duration="3:00 발췌"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/UuKAp9a6wMs/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">RT-1 — 대규모 실로봇 다중작업</div></div>
+        <div class="meta2"><div class="t">RT-1</div><div class="s">저자 공식 supplementary · 3분 발췌 · <a href="https://www.youtube.com/watch?v=UuKAp9a6wMs">전체 영상 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="F3xCTq15mQM" data-end="180" data-duration="3:00 발췌"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/F3xCTq15mQM/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">RT-2 — 웹 지식을 로봇 행동으로</div></div>
+        <div class="meta2"><div class="t">RT-2</div><div class="s">vision-language-action · 3분 발췌 · <a href="https://www.youtube.com/watch?v=F3xCTq15mQM">전체 영상 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="99667VDGWMg" data-end="240" data-duration="4:00 발췌"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/99667VDGWMg/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Octo — 오픈소스 generalist policy</div></div>
+        <div class="meta2"><div class="t">Octo</div><div class="s">RAIL 공식 · 800k 궤적 · 4분 발췌 · <a href="https://www.youtube.com/watch?v=99667VDGWMg">전체 영상 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="J-UTyb7lOEw" data-duration="3:36"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/J-UTyb7lOEw/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">π0 — 빨래 개기 등 범용 조작</div></div>
+        <div class="meta2"><div class="t">Physical Intelligence π0</div><div class="s">VLA · flow matching · <a href="https://www.pi.website/blog/pi0">공식 블로그 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="UObzWjPb6XM" data-duration="4:14"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/UObzWjPb6XM/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Gemini Robotics 1.5 — 생각하고 행동</div></div>
+        <div class="meta2"><div class="t">Gemini Robotics 1.5</div><div class="s">VLA · embodied reasoning · DeepMind 공식 · <a href="https://www.youtube.com/watch?v=UObzWjPb6XM">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="m1CH-mgpdYg" data-duration="2:21"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/m1CH-mgpdYg/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">GR00T N1 — 휴머노이드 dual-system</div></div>
+        <div class="meta2"><div class="t">NVIDIA GR00T N1</div><div class="s">VLA · 휴머노이드 foundation · <a href="https://www.youtube.com/watch?v=m1CH-mgpdYg">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- World models -->
+  <div class="kicker">예측·계획 모델 · World Model</div>
+  <h2 class="section" id="world"><span class="section-mark accent-world" aria-hidden="true"></span> 월드모델 기반 학습 (예측 · 계획)</h2>
+  <p class="lead">"다음에 무슨 일이 일어날지"를 예측하는 <b>내부 시뮬레이터</b>를 배운다. 이걸로 상상하며 계획하거나, 학습용 데이터를 생성한다.</p>
+  <div class="block">
+    <div class="intuition"><b>직관 —</b> 컵을 밀면 넘어질지 사람은 머릿속으로 미리 굴려본다. 로봇도 세계의 동역학을 배우면, 실제로 해보기 전에 <b>상상 속에서 시뮬레이션</b>하고 최선의 행동을 고를 수 있다.</div>
+    <div class="models">
+      <div class="m"><div class="name">V-JEPA 2 <span class="yr">2025</span></div><p>픽셀 생성 없이 <b>잠재공간(latent)에서 미래를 예측</b>. 웹 영상 100만시간 + 로봇 62시간으로 zero-shot 계획.</p><div class="links"><a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/">블로그·데모</a></div></div>
+      <div class="m"><div class="name">NVIDIA Cosmos <span class="yr">2025~26</span></div><p><b>생성형</b> 월드 파운데이션 모델. 로봇 영상으로 학습해 물리적으로 그럴듯한 <b>합성 데이터</b>를 대량 생성.</p><div class="links"><a href="https://www.nvidia.com/en-us/ai/cosmos/">플랫폼</a></div></div>
+      <div class="m"><div class="name">Genie 3 <span class="yr">2025</span></div><p>텍스트 프롬프트로 <b>실시간 상호작용(24fps)</b> 가능한 가상 환경 생성. 에이전트 학습·평가용 무한 세계.</p><div class="links"><a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/">블로그</a></div></div>
+      <div class="m"><div class="name">Marble <span class="yr">2025</span></div><p>World Labs(Fei-Fei Li)의 <b>multi-modal 월드모델</b>. 텍스트·사진·영상·3D 레이아웃을 편집 가능한 3D 환경으로.</p><div class="links"><a href="https://www.worldlabs.ai/blog/marble-world-model">블로그</a></div></div>
+    </div>
+    <details><summary><span>기술</span></summary>
+      <div class="deep">
+        <h4>생성형 vs 잠재-예측형</h4>
+        <p><b>생성형</b>(Cosmos·Genie·Marble)은 실제 픽셀 영상을 만들어 시뮬·데이터 생성·시각적 리허설에 강하다. <b>잠재-예측형</b>(V-JEPA2·Dreamer)은 픽셀을 다 그리지 않고 <b>추상 표현</b>에서 미래를 예측 → 훨씬 빠르고 계획에 효율적(V-JEPA2는 Cosmos 대비 계획 속도 수십 배 주장).</p>
+        <h4>로봇 학습에서의 3가지 쓰임</h4>
+        <p><b>계획</b>에서는 상상으로 여러 행동을 굴려 최적 행동을 고르고, <b>데이터 공장</b>으로는 합성 영상·궤적을 만들어 실데이터 부족을 보완한다. <b>표현 학습</b>에서는 미래 예측을 목표로 한 사전학습이 VLA의 시각 backbone을 강화한다.</p>
+      </div>
+    </details>
+    <div class="vgroup">🎬 데모 영상</div>
+    <div class="video-grid">
+      <div class="video">
+        <div class="frame" data-yt="9Uch931cDx8" data-duration="2:22"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/9Uch931cDx8/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">NVIDIA Cosmos — 월드 파운데이션 모델</div></div>
+        <div class="meta2"><div class="t">NVIDIA Cosmos</div><div class="s">생성형 월드모델 · NVIDIA 공식 · <a href="https://www.youtube.com/watch?v=9Uch931cDx8">유튜브 ↗</a></div></div>
+      </div>
+      <div class="video">
+        <div class="frame" data-yt="PDKhUknuQDg" data-duration="2:23"><img class="thumb" loading="lazy" alt="" src="https://img.youtube.com/vi/PDKhUknuQDg/hqdefault.jpg"><div class="scrim"></div><div class="play"></div><div class="cap">Genie 3 — 실시간 상호작용 월드 생성</div></div>
+        <div class="meta2"><div class="t">Genie 3</div><div class="s">interactive world model · DeepMind 공식 · <a href="https://www.youtube.com/watch?v=PDKhUknuQDg">유튜브 ↗</a></div></div>
+      </div>
+    </div>
+    <p class="vidnote">※ V-JEPA 2 · Marble 데모는 각 프로젝트/블로그 페이지에서 재생 → 위 카드 링크.</p>
+  </div>
+
+  <!-- comparison -->
+  <div class="kicker">정리</div>
+  <h2 class="section" id="table"><span class="n">📊</span> 핵심 축 비교 한 장</h2>
+  <p class="lead">각 축은 순차 단계가 아니라 기반, 학습 신호, 정책, 예측과 계획이라는 서로 다른 역할을 맡는다.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구분</th><th>역할 · 핵심 아이디어</th><th>주 데이터 원천</th><th>강점</th><th>약점 · 과제</th><th>대표</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag accent-found">파운데이션 backbone</span></td><td>사전학습 지각·언어를 기반 표현으로 재사용</td><td>인터넷 이미지·텍스트</td><td>강건한 표현·일반화의 뿌리</td><td>로봇 특화 정렬 필요</td><td>ViT, CLIP, DINOv2, SAM</td></tr>
+        <tr><td><span class="tag accent-data">데이터 수집·생성</span></td><td>모든 학습 축에 데이터를 공급</td><td>teleop·UMI·시뮬·사람영상</td><td>학습에 필요한 규모 확보</td><td>embodiment gap·품질·라벨</td><td>UMI, Open X, RoboGen</td></tr>
+        <tr><td><span class="tag accent-imit">모방학습 (IL)</span></td><td>시연을 지도학습으로 모방</td><td>사람 teleop 시연</td><td>안전·데이터효율, 조작에 실용적</td><td>compounding error·시연 한계</td><td>ACT, Diffusion Policy</td></tr>
+        <tr><td><span class="tag accent-rl">강화학습 (RL)</span></td><td>보상 최대화, 시행착오</td><td>시뮬 롤아웃 (+sim2real)</td><td>초인적 이동·손재주, 시연 불필요</td><td>보상 설계·reality gap·비용</td><td>Eureka, DreamerV3</td></tr>
+        <tr><td><span class="tag accent-vla">VLA</span></td><td>이미지+언어→행동을 잇는 정책 아키텍처</td><td>로봇 데이터 + 웹 VLM</td><td>unseen 일반화·언어 지시·상식</td><td>대규모 데이터·실시간성</td><td>RT-2, OpenVLA, π0, GR00T</td></tr>
+        <tr><td><span class="tag accent-world">월드모델</span></td><td>동역학을 예측해 계획·학습·데이터생성 지원</td><td>영상 (웹·로봇)</td><td>표본효율·계획·합성데이터</td><td>장기예측 정확도·sim2real</td><td>V-JEPA2, Cosmos, Genie3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- links -->
+  <div class="kicker">부록</div>
+  <h2 class="section" id="links"><span class="n">🔗</span> 자료 · 링크 모음</h2>
+  <p class="lead">공식 프로젝트/논문/블로그 링크. 영상은 각 섹션에 인라인 임베드돼 있고, 여기선 원문 자료로 연결한다.</p>
+  <div class="reslist">
+    <div class="g">
+      <h4 class="accent-robot">휴머노이드</h4>
+      <ul>
+        <li>Tesla Optimus Gen 2 — <a href="https://www.youtube.com/watch?v=cpraXaw7dyc">영상</a></li>
+        <li>Boston Dynamics Atlas(전기식) — <a href="https://www.youtube.com/watch?v=29ECwExc-_M">영상</a></li>
+        <li>Agility Digit — <a href="https://www.youtube.com/watch?v=G8CYhk_59LM">영상</a></li>
+        <li>Unitree H1 — <a href="https://www.youtube.com/watch?v=kkcPbixYi4w">영상</a> · G1 — <a href="https://www.youtube.com/watch?v=GzX1qOIO1bE">영상</a></li>
+      </ul>
+    </div>
+    <div class="g">
+      <h4 class="accent-imit">모방학습</h4>
+      <ul>
+        <li>ALOHA/ACT — <a href="https://tonyzhaozh.github.io/aloha/">프로젝트</a></li>
+        <li>Diffusion Policy — <a href="https://diffusion-policy.cs.columbia.edu/">프로젝트</a> · <a href="https://github.com/real-stanford/diffusion_policy">코드</a></li>
+        <li>3D Diffusion Policy — <a href="https://3d-diffusion-policy.github.io/">프로젝트</a></li>
+        <li>Mobile ALOHA — <a href="https://mobile-aloha.github.io/">프로젝트</a></li>
+      </ul>
+    </div>
+    <div class="g">
+      <h4 class="accent-rl">강화학습</h4>
+      <ul>
+        <li>Eureka (LLM 보상설계) — <a href="https://arxiv.org/abs/2310.12931">논문</a></li>
+        <li>DreamerV3 — <a href="https://danijar.com/dreamerv3/">프로젝트</a></li>
+        <li>Isaac Lab (sim2real) — <a href="https://github.com/isaac-sim/IsaacLab">GitHub</a></li>
+        <li>π*0.6 (경험 기반 VLA) — <a href="https://www.pi.website/blog/pistar06">블로그</a></li>
+      </ul>
+    </div>
+    <div class="g">
+      <h4 class="accent-vla">VLA</h4>
+      <ul>
+        <li>RT-1 — <a href="https://robotics-transformer.github.io/">프로젝트</a> · RT-2 — <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">블로그</a></li>
+        <li>Octo — <a href="https://octo-models.github.io/">프로젝트</a> · OpenVLA — <a href="https://openvla.github.io/">프로젝트</a></li>
+        <li>π0 / π0.5 — <a href="https://www.pi.website/blog/pi05">블로그</a></li>
+        <li>Gemini Robotics 1.5 — <a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/">블로그</a></li>
+        <li>GR00T N1 — <a href="https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots">논문</a></li>
+      </ul>
+    </div>
+    <div class="g">
+      <h4 class="accent-world">월드모델</h4>
+      <ul>
+        <li>V-JEPA 2 — <a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/">블로그</a></li>
+        <li>NVIDIA Cosmos — <a href="https://www.nvidia.com/en-us/ai/cosmos/">플랫폼</a></li>
+        <li>Genie 3 — <a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/">블로그</a></li>
+        <li>Marble (World Labs) — <a href="https://www.worldlabs.ai/blog/marble-world-model">블로그</a></li>
+      </ul>
+    </div>
+    <div class="g">
+      <h4 class="accent-data">데이터 · backbone</h4>
+      <ul>
+        <li>Open X-Embodiment — <a href="https://robotics-transformer-x.github.io/">프로젝트</a></li>
+        <li>UMI — <a href="https://umi-gripper.github.io/">프로젝트</a> · RoboGen — <a href="https://robogen-ai.github.io/">프로젝트</a></li>
+        <li>ViT — <a href="https://arxiv.org/abs/2010.11929">논문</a> · DINOv2 — <a href="https://github.com/facebookresearch/dinov2">프로젝트</a></li>
+        <li>SAM — <a href="https://segment-anything.com/">사이트</a> · CLIP — <a href="https://github.com/openai/CLIP">프로젝트</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-lockup" aria-hidden="true">
+      <span>ROBOT</span>
+      <span class="gradient-text">LEARNING</span>
+      <span>TRENDS</span>
+    </div>
+    <h4>출처 &amp; 참고</h4>
+    <p>· 1차 근거: <b>2026 여름학교 Day1 5교시 "로봇 AI 트랜드 소개"</b> (KROS/GIST AILab, 64p 슬라이드). 구조는 슬라이드의 모델 카테고리를 역할별 핵심 축으로 재편하고, 강화학습·데이터 수집 등 슬라이드에 없던 맥락을 보강했다.</p>
+    <p>· 인라인 영상은 공식·저자 영상을 우선해 5분 이내 데모로 구성했다(2026-07 기준). 긴 원본이 핵심 자료인 경우에는 3~4분 발췌 재생과 전체 영상 링크를 함께 제공한다.</p>
+    <div class="note">이 문서는 학습·소개 목적의 2차 정리물이다. 성능 수치·연도는 원 논문/블로그 기준이며, 세부는 원문 확인을 권장한다. watermark PDF의 이미지·그림은 저작권상 포함하지 않았고, 대신 원 출처 링크/공식 영상으로 대체했다. 업로더가 임베드를 막은 영상은 카드 하단 "유튜브 ↗"로 열면 된다.</div>
+    <a class="back-to-top" href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
