@@ -166,6 +166,36 @@ img {
   text-align: center;
 }
 
+.telepix-home-link {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #c8c8cd;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.telepix-home-link:hover {
+  border-color: var(--line-strong);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.telepix-home-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
 .kicker {
   color: #b7b7bd;
   font-size: 11px;
@@ -967,16 +997,26 @@ footer h4 {
   font-size: 17px;
 }
 
-footer p {
+.source-summary {
+  display: grid;
+  gap: 10px;
+  margin: 0;
   max-width: 920px;
 }
 
-.note {
-  margin-top: 18px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+.source-summary > div {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+}
+
+.source-summary dt {
+  color: white;
+  font-weight: 700;
+}
+
+.source-summary dd {
+  margin: 0;
 }
 
 .back-to-top {
@@ -1060,6 +1100,10 @@ footer p {
   .hero {
     min-height: auto;
     padding: 150px 0 104px;
+  }
+
+  .telepix-home-link {
+    top: 28px;
   }
 
   h1.title {
