@@ -27,7 +27,7 @@ python3 -m http.server 8000
 ├── styles.css
 ├── app.js
 └── assets/
-    └── day1-robot-ai-trends.pdf
+    └── robot-ai-trends.pdf
 ```
 
 ## 외부 리소스
@@ -40,6 +40,6 @@ python3 -m http.server 8000
 
 ## 출처
 
-콘텐츠는 `2026 여름학교 Day1 5교시 "로봇 AI 트랜드 소개"` 슬라이드를 서로 결합되는 역할별 축으로 재구성한 자료입니다. 포함된 PDF와 외부 콘텐츠의 권리는 각 원저작자에게 있습니다.
+콘텐츠는 GIST AILab에서 진행한 AI & Robotics Summer School을 듣고 핵심 내용을 서로 결합되는 역할별 축으로 재구성한 자료입니다. 포함된 PDF와 외부 콘텐츠의 권리는 각 원저작자에게 있습니다.
 
 디자인은 [Telepix](https://www.telepix.ai/)의 색상과 시각적 리듬에서 영감을 받아 새로 구현했으며, Telepix의 로고·이미지·전용 자산을 포함하거나 공식 제휴를 나타내지 않습니다.
